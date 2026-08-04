@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+// Structured data. Describes the practice and the person running it — search
+// engines otherwise have no way to connect "Euthetos" to a named consultant.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Euthetos',
+  url: 'https://euthetos.com/',
+  email: 'taylor@euthetos.com',
+  description,
+  areaServed: 'Worldwide',
+  knowsAbout: [
+    'Embedded software architecture',
+    'Safety-critical systems',
+    'ISO 26262 functional safety',
+    'Automotive software',
+    'Test automation',
+    'Technical due diligence',
+  ],
+  founder: {
+    '@type': 'Person',
+    name: 'Taylor Fouts',
+    jobTitle: 'Software Engineer and Solutions Architect',
+    url: 'https://github.com/tbfouts',
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Lawrence Technological University',
+    },
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'TÜV SÜD certified ISO 26262 Functional Safety Engineer',
+    },
+  },
+};
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f3efe7" />
+
+    <!-- The two families in the first viewport. Preloading them avoids the
+         swap flash on the hero heading and body copy. -->
+    <link
+      rel="preload"
+      href="/fonts/newsreader-latin-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Euthetos" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+
+  <body>
+    <a
+      href="#main"
+      class="label sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-paper focus:px-4 focus:py-3 focus:text-ink"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

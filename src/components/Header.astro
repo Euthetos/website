@@ -1,0 +1,35 @@
+---
+const nav = [
+  { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-rule bg-paper/85 backdrop-blur-sm supports-[backdrop-filter]:bg-paper/70"
+>
+  <div class="mx-auto flex w-full max-w-[75rem] items-baseline justify-between gap-6 px-gutter py-4">
+    <a
+      href="/"
+      rel="home"
+      class="font-display text-xl leading-none tracking-tight text-ink transition-colors hover:text-primary sm:text-2xl"
+    >
+      Euthetos
+    </a>
+
+    <nav aria-label="Sections">
+      <ul class="flex items-baseline gap-5 sm:gap-8">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} class="label link-underline hover:text-gold-text">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

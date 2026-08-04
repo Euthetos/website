@@ -1,3 +1,14 @@
-# Keeps the migration plan (contains DNS/registrar notes) out of the public Pages site.
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Keeps the migration plan (contains DNS/registrar notes) out of the public site.
 tayloriscool-site-migration.md
+
 .DS_Store
+*.log
+.env
+.env.production

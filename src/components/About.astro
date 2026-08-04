@@ -1,0 +1,26 @@
+---
+import Section from './Section.astro';
+---
+
+<Section id="about" label="About">
+  {/* No italic cut is shipped — a synthesized serif slant looks worse than
+      roman-in-quotes, so the translation is set with quotation marks. */}
+  <h2 class="max-w-[26ch] font-display text-section font-light tracking-[-0.015em] text-ink">
+    Euthetos &mdash; Greek for &ldquo;well suited,&rdquo; or &ldquo;fit for purpose.&rdquo;
+  </h2>
+
+  <div class="prose-euthetos mt-8 max-w-[58ch]">
+    <p>
+      Euthetos is an independent engineering practice working on embedded and safety-critical
+      software, with fifteen years of that work in production automotive vehicles. The name is the
+      standard every engagement is held to: the right solution for the actual problem.
+    </p>
+    <p>
+      Long-lived embedded programs punish shortcuts. Architecture decisions outlive the teams that
+      make them, toolchains carry technical debt across model years, and a defect found in the field
+      costs orders of magnitude more than one found in CI. The work here is about clarity and
+      correctness in that environment, whether the question is a system design, a test strategy, or
+      where new tooling genuinely earns its place in the workflow.
+    </p>
+  </div>
+</Section>

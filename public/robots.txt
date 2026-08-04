@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://euthetos.com/sitemap-index.xml

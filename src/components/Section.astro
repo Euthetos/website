@@ -1,0 +1,25 @@
+---
+// Asymmetric editorial section: a mono label pinned in the left column, content
+// in a measure-constrained column to the right. The label sticks on large
+// viewports so you always know which section you're reading.
+interface Props {
+  id: string;
+  label: string;
+  tinted?: boolean;
+}
+
+const { id, label, tinted = false } = Astro.props;
+---
+
+<section id={id} class:list={['border-t border-rule', tinted && 'bg-paper-deep']}>
+  <div
+    class="mx-auto grid w-full max-w-[75rem] gap-x-12 gap-y-6 px-gutter py-20 lg:grid-cols-12 lg:py-28"
+  >
+    <div class="lg:col-span-3">
+      <p class="label lg:sticky lg:top-28">{label}</p>
+    </div>
+    <div class="lg:col-span-8 lg:col-start-5">
+      <slot />
+    </div>
+  </div>
+</section>

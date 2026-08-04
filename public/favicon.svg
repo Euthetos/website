@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Euthetos">
+  <rect width="32" height="32" rx="5" fill="#203a57"/>
+  <g fill="#f3efe7">
+    <rect x="9" y="7" width="3.4" height="18" rx="0.6"/>
+    <rect x="9" y="7" width="14" height="3.4" rx="0.6"/>
+    <rect x="9" y="14.3" width="10.4" height="3.4" rx="0.6"/>
+    <rect x="9" y="21.6" width="14" height="3.4" rx="0.6"/>
+  </g>
+</svg>

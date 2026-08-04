@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Fonts
+
+   Self-hosted, latin only, one file per family — no third-party request on the
+   critical path and nothing shipped that this site doesn't render. Fontsource
+   supplies the files but is not a runtime dependency; see public/fonts/.
+
+   No unicode-range on purpose: with a single file per family the browser should
+   fall back per-glyph for anything the latin cut lacks. Fontsource's own range
+   omits U+2192 (→), which this page uses.
+--------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-var.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-var.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-500.woff2') format('woff2');
+}
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+
+   Carried over from the previous site's brand: warm paper ground, navy ink,
+   muted gold. The ink is a shade deeper than the original #203a57 — a
+   typographic layout leans on weight and contrast rather than imagery, so the
+   headings need more presence than they did sitting over a photograph.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* Ground */
+  --color-paper: #f3efe7;
+  --color-paper-deep: #ece6da;
+
+  /* Ink */
+  --color-ink: #16273a;
+  --color-primary: #203a57;
+  --color-body: #38424c;
+  --color-muted: #626b76;
+
+  /* Gold — the solid is decorative only (2.84:1 on paper, fails AA for text).
+     Anything a reader has to read uses --color-gold-text at 5.21:1. */
+  --color-gold: #a78b52;
+  --color-gold-text: #746139;
+
+  --color-rule: color-mix(in srgb, #16273a 14%, transparent);
+  --color-rule-strong: color-mix(in srgb, #16273a 28%, transparent);
+
+  /* Type */
+  --font-display: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Fluid scale. Viewport range 22rem → 90rem. */
+  --text-hero: clamp(2.75rem, 1.6rem + 5.1vw, 6.25rem);
+  --text-hero--line-height: 1.02;
+  --text-section: clamp(1.875rem, 1.4rem + 2.1vw, 3.25rem);
+  --text-section--line-height: 1.12;
+  --text-item: clamp(1.375rem, 1.15rem + 1vw, 2rem);
+  --text-item--line-height: 1.2;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.62;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1;
+
+  /* Layout */
+  --spacing-gutter: 1.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Newsreader is optically sized — let the browser use the display cut at
+     large sizes so the thin strokes stay crisp. */
+  h1, h2, h3 {
+    font-optical-sizing: auto;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  p { text-wrap: pretty; }
+
+  a { color: inherit; }
+
+  /* Anchor targets clear the sticky header. */
+  :target { scroll-margin-top: 6rem; }
+  section[id] { scroll-margin-top: 4.5rem; }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-gold) 32%, transparent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-text);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Components
+--------------------------------------------------------------------------- */
+
+@layer components {
+  /* Mono eyebrow / meta label. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* Body prose inside a measure-constrained column. */
+  .prose-euthetos > p {
+    font-size: var(--text-lead);
+    line-height: 1.62;
+    color: var(--color-body);
+  }
+  .prose-euthetos > p + p { margin-top: 1.25rem; }
+
+  .prose-euthetos a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+  .prose-euthetos a:hover {
+    color: var(--color-gold-text);
+    text-decoration-color: var(--color-gold-text);
+  }
+
+  /* Text link that grows its underline on hover. */
+  .link-underline {
+    position: relative;
+    text-decoration: none;
+    background-image: linear-gradient(var(--color-gold), var(--color-gold));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 260ms cubic-bezier(0.2, 0.6, 0.2, 1), color 160ms ease;
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+    color: var(--color-gold-text);
+  }
+}

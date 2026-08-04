@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Principal from '../components/Principal.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Euthetos — Embedded software engineering for safety-critical systems"
+  description="Independent engineering practice: embedded and safety-critical software architecture, developer platforms and test automation, and technical due diligence. Fifteen years in production automotive."
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <About />
+    <Services />
+    <Principal />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

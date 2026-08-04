@@ -1,0 +1,60 @@
+---
+// Parallel offerings, not a sequence — so the left column carries a category
+// label rather than an index. Numbering would imply an order that isn't real.
+const services = [
+  {
+    category: 'Architecture',
+    title: 'Embedded & Safety-Critical Architecture',
+    body: 'System and software architecture for embedded, real-time, and safety-relevant products. HMI, infotainment, and application-layer design in C++, Qt and QML, Python, and Rust across QNX, Linux and Yocto, and Android Automotive OS. Architecture reviews, design decisions, and cross-layer defect analysis, informed by certified ISO 26262 functional safety practice.',
+  },
+  {
+    category: 'Platforms',
+    title: 'Developer Platforms & Test Automation',
+    body: 'Build, test, and release infrastructure that engineers actually use. Automated UI and system testing, software-in-the-loop in cloud CI environments, toolchain evaluation and migration, and rollout across distributed teams. Where AI tooling measurably shortens the loop, it gets integrated into the existing pipeline rather than bolted alongside it.',
+  },
+  {
+    category: 'Advisory',
+    title: 'Technical Due Diligence & Engineering Advisory',
+    body: 'Independent assessment of system quality, architectural risk, and engineering capability. For investors evaluating embedded software companies, and for leadership teams facing build, buy, or rearchitect decisions on platforms that have to last a decade.',
+  },
+];
+---
+
+<section id="services" class="border-t border-rule bg-paper-deep">
+  <div class="mx-auto w-full max-w-[75rem] px-gutter py-20 lg:py-28">
+    <div class="grid gap-x-12 lg:grid-cols-12">
+      <div class="lg:col-span-3">
+        <p class="label">Services</p>
+      </div>
+      <div class="lg:col-span-8 lg:col-start-5">
+        <h2 class="max-w-[22ch] font-display text-section font-light tracking-[-0.015em] text-ink">
+          Three areas of work.
+        </h2>
+      </div>
+    </div>
+
+    <ul class="mt-16 lg:mt-20">
+      {
+        services.map((service) => (
+          <li class="group border-t border-rule py-10 first:border-rule-strong lg:py-12">
+            <div class="grid gap-x-12 gap-y-5 lg:grid-cols-12">
+              <div class="lg:col-span-3">
+                <span class="label transition-colors group-hover:text-gold-text">
+                  {service.category}
+                </span>
+              </div>
+
+              <h3 class="font-display text-item font-normal tracking-[-0.01em] text-ink lg:col-span-4">
+                {service.title}
+              </h3>
+
+              <div class="prose-euthetos lg:col-span-5">
+                <p class="!text-base !leading-relaxed">{service.body}</p>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

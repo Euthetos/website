@@ -1,0 +1,64 @@
+---
+// Credentials shown as a hairline-separated strip. Every item is drawn from
+// copy that was already on the site — nothing here is a new claim.
+const credentials = [
+  'Fifteen years, production automotive',
+  'TÜV SÜD certified ISO 26262',
+  'C++ · Qt / QML · Python · Rust',
+  'QNX · Linux / Yocto · Android Automotive OS',
+];
+---
+
+<section class="mx-auto w-full max-w-[75rem] px-gutter">
+  <div class="grid gap-x-12 pt-20 pb-16 sm:pt-28 lg:grid-cols-12 lg:pt-36 lg:pb-24">
+    <div class="lg:col-span-11">
+      <p class="label">Independent engineering practice</p>
+
+      <h1
+        class="mt-6 max-w-[22ch] font-display text-hero font-light tracking-[-0.02em] text-ink"
+      >
+        Embedded software engineering for safety-critical systems
+      </h1>
+
+      <div class="mt-10 flex items-center gap-4" aria-hidden="true">
+        <span class="h-px w-16 bg-gold"></span>
+        <span class="h-px flex-1 bg-rule sm:max-w-xs"></span>
+      </div>
+
+      <div class="mt-8 max-w-[52ch]">
+        <p class="text-lead text-body">
+          Architecture, developer platforms, and technical due diligence for programs where
+          decisions outlive the teams that make them.
+        </p>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a
+          href="#services"
+          class="group inline-flex items-baseline gap-2 border-b border-ink pb-1 font-display text-lg text-ink transition-colors hover:border-gold-text hover:text-gold-text"
+        >
+          Explore services
+          <span
+            class="translate-y-px transition-transform duration-300 group-hover:translate-x-1"
+            aria-hidden="true">&rarr;</span
+          >
+        </a>
+        <a href="mailto:taylor@euthetos.com" class="label link-underline hover:text-gold-text">
+          taylor@euthetos.com
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <ul
+    class="grid grid-cols-1 gap-px border-t border-rule sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-rule"
+  >
+    {
+      credentials.map((item) => (
+        <li class="label border-b border-rule py-4 leading-relaxed normal-case tracking-normal lg:border-b-0 lg:px-5 lg:first:pl-0">
+          {item}
+        </li>
+      ))
+    }
+  </ul>
+</section>
