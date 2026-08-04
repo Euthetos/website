@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Euthetos</title>
+<meta name="description" content="Embedded software engineering and consulting for safety-critical systems." />
+<link rel="canonical" href="https://euthetos.com/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Euthetos" />
+<meta property="og:title" content="Euthetos" />
+<meta property="og:description" content="Embedded software engineering and consulting for safety-critical systems." />
+<meta property="og:url" content="https://euthetos.com/" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <p class="site-title"><a href="/" rel="home">Euthetos</a></p>
+    <nav class="site-nav" aria-label="Menu">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+      <label for="nav-toggle" class="nav-toggle__button" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M5 5v1.5h14V5H5z"></path><path d="M5 12.8h14v-1.5H5v1.5z"></path><path d="M5 19h14v-1.5H5V19z"></path>
+        </svg>
+      </label>
+      <ul class="site-nav__list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <img class="hero__bg" src="images/hero.webp" alt="Ancient architecture" />
+    <span class="hero__dim" aria-hidden="true"></span>
+    <div class="hero__inner">
+      <h1 class="hero__title">Euthetos</h1>
+      <p class="hero__tagline">Embedded software engineering and consulting for safety-critical systems</p>
+      <p class="hero__cta"><a class="button" href="#products">Explore Our Services</a></p>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="wrap-wide about__grid">
+      <figure class="about__figure">
+        <img src="images/about.webp" alt="Mountain seaside" width="1200" height="900" loading="lazy" decoding="async" />
+      </figure>
+      <div class="about__body">
+        <h2 class="heading-plain">About Euthetos</h2>
+        <p class="lead">Euthetos is an independent engineering practice working on embedded and safety-critical software, with fifteen years of that work in production automotive vehicles. The name comes from the Greek for &#8220;well suited&#8221; or &#8220;fit for purpose,&#8221; and it is the standard every engagement is held to: the right solution for the actual problem.</p>
+        <p class="lead">Long-lived embedded programs punish shortcuts. Architecture decisions outlive the teams that make them, toolchains carry technical debt across model years, and a defect found in the field costs orders of magnitude more than one found in CI. The work here is about clarity and correctness in that environment, whether the question is a system design, a test strategy, or where new tooling genuinely earns its place in the workflow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="section section--tinted">
+    <div class="wrap-wide">
+      <h2 class="heading-display section__title">Our Services</h2>
+      <div class="cards">
+
+        <article class="card">
+          <figure class="card__figure">
+            <img src="images/service-architecture.webp" alt="Embedded and safety-critical software architecture" width="800" height="600" loading="lazy" decoding="async" />
+          </figure>
+          <h3 class="card__title">Embedded &amp; Safety-Critical Architecture</h3>
+          <p class="card__text">System and software architecture for embedded, real-time, and safety-relevant products. HMI, infotainment, and application-layer design in C++, Qt and QML, Python, and Rust across QNX, Linux and Yocto, and Android Automotive OS. Architecture reviews, design decisions, and cross-layer defect analysis, informed by certified ISO 26262 functional safety practice.</p>
+        </article>
+
+        <article class="card">
+          <figure class="card__figure">
+            <img src="images/service-platforms.webp" alt="Developer platforms, toolchains, and test automation" width="800" height="600" loading="lazy" decoding="async" />
+          </figure>
+          <h3 class="card__title">Developer Platforms &amp; Test Automation</h3>
+          <p class="card__text">Build, test, and release infrastructure that engineers actually use. Automated UI and system testing, software-in-the-loop in cloud CI environments, toolchain evaluation and migration, and rollout across distributed teams. Where AI tooling measurably shortens the loop, it gets integrated into the existing pipeline rather than bolted alongside it.</p>
+        </article>
+
+        <article class="card">
+          <figure class="card__figure">
+            <img src="images/service-diligence.webp" alt="Technical due diligence and engineering advisory" width="800" height="600" loading="lazy" decoding="async" />
+          </figure>
+          <h3 class="card__title">Technical Due Diligence &amp; Engineering Advisory</h3>
+          <p class="card__text">Independent assessment of system quality, architectural risk, and engineering capability. For investors evaluating embedded software companies, and for leadership teams facing build, buy, or rearchitect decisions on platforms that have to last a decade.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="who" class="section">
+    <div class="wrap-wide">
+      <h2 class="heading-display section__title">Who You&#8217;re Working With</h2>
+      <div class="wrap-content">
+        <p class="lead">Euthetos is led by Taylor Fouts, a software engineer and solutions architect with fifteen years experience in enterprise software and AI. Taylor has spent much of his career advising enterprise automotive engineering organizations: architecture reviews, technical workshops, and rollout strategy for distributed teams, plus originating a cloud-based software-in-the-loop testing capability from concept through working prototype. He is a T&Uuml;V S&Uuml;D certified ISO 26262 Functional Safety Engineer and holds a B.S. in Computer Science from Lawrence Technological University.</p>
+        <p class="lead">More recently he has led AI-assisted development adoption for engineering organizations, building integrations that put agents inside real design and automated test workflows and authoring an open-source reference implementation (<a href="https://github.com/tbfouts/antares">Antares</a>) used by cloud, semiconductor, and tooling companies. He writes C++, Python, QML and publishes at <a href="https://github.com/tbfouts">github.com/tbfouts</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section--tinted section--contact">
+    <div class="wrap-wide">
+      <h2 class="heading-display section__title">Start a Conversation</h2>
+      <p class="contact__blurb">Euthetos takes on a small number of engagements at a time. Describe the problem and the timeline, and you will get a straight answer about whether it is a fit.</p>
+      <p class="contact__email"><a href="mailto:taylor@euthetos.com">taylor@euthetos.com</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Euthetos. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
