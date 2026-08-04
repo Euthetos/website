@@ -1,0 +1,70 @@
+name: Deploy to GitHub Pages
+
+# Astro needs a build step, so Pages can no longer deploy the branch contents
+# directly. This builds the site and uploads dist/ as the Pages artifact.
+#
+# Pages must be set to Source: GitHub Actions for this to take effect — a
+# branch-deploy configuration ignores this workflow entirely.
+
+on:
+  push:
+    branches: [main]
+  # Allows a manual run from the Actions tab.
+  workflow_dispatch:
+
+# GITHUB_TOKEN permissions needed to publish to Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish rather than cancelling it — a cancelled deploy can
+# leave the live site mid-update.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # npm ci needs the lockfile to match package.json exactly, which is what
+      # makes the deployed build reproducible.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # public/CNAME lands in dist/ automatically. Without it GitHub drops the
+      # custom domain on deploy and euthetos.com stops resolving to this site.
+      - name: Verify CNAME survived the build
+        run: |
+          test -f dist/CNAME || { echo "::error::dist/CNAME missing — custom domain would be dropped"; exit 1; }
+          grep -qx 'euthetos.com' dist/CNAME || { echo "::error::dist/CNAME does not contain euthetos.com"; exit 1; }
+          echo "CNAME ok: $(cat dist/CNAME)"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
