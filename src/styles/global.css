@@ -3,7 +3,7 @@
 /* ---------------------------------------------------------------------------
    Fonts
 
-   Self-hosted, latin only, one file per family — no third-party request on the
+   Self-hosted, latin only, one file per family, so no third-party request on the
    critical path and nothing shipped that this site doesn't render. Fontsource
    supplies the files but is not a runtime dependency; see public/fonts/.
 
@@ -21,14 +21,6 @@
 }
 
 @font-face {
-  font-family: 'Inter Variable';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('/fonts/inter-latin-var.woff2') format('woff2-variations');
-}
-
-@font-face {
   font-family: 'IBM Plex Mono';
   font-style: normal;
   font-weight: 500;
@@ -40,7 +32,7 @@
    Design tokens
 
    Carried over from the previous site's brand: warm paper ground, navy ink,
-   muted gold. The ink is a shade deeper than the original #203a57 — a
+   muted gold. The ink is a shade deeper than the original #203a57, because a
    typographic layout leans on weight and contrast rather than imagery, so the
    headings need more presence than they did sitting over a photograph.
 --------------------------------------------------------------------------- */
@@ -54,9 +46,11 @@
   --color-ink: #16273a;
   --color-primary: #203a57;
   --color-body: #38424c;
-  --color-muted: #626b76;
+  /* Muted has to clear AA at 11px on BOTH grounds. The tinted band is the
+     binding case: on paper-deep this is 4.89:1, on paper 5.30:1. */
+  --color-muted: #5b636e;
 
-  /* Gold — the solid is decorative only (2.84:1 on paper, fails AA for text).
+  /* Gold: the solid is decorative only (2.84:1 on paper, fails AA for text).
      Anything a reader has to read uses --color-gold-text at 5.21:1. */
   --color-gold: #a78b52;
   --color-gold-text: #746139;
@@ -66,11 +60,12 @@
 
   /* Type */
   --font-display: 'Newsreader Variable', 'Newsreader', Georgia, serif;
-  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Fluid scale. Viewport range 22rem → 90rem. */
-  --text-hero: clamp(2.75rem, 1.6rem + 5.1vw, 6.25rem);
+  /* Steeper slope with a lower floor: the old floor never bound above 360px,
+     so 390px got 45px type on a 342px column and broke to five ragged lines. */
+  --text-hero: clamp(2.25rem, 0.85rem + 5.6vw, 5.75rem);
   --text-hero--line-height: 1.02;
   --text-section: clamp(1.875rem, 1.4rem + 2.1vw, 3.25rem);
   --text-section--line-height: 1.12;
@@ -98,7 +93,7 @@
   body {
     background-color: var(--color-paper);
     color: var(--color-body);
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     font-size: 1rem;
     line-height: 1.6;
     font-synthesis-weight: none;
@@ -106,7 +101,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Newsreader is optically sized — let the browser use the display cut at
+  /* Newsreader is optically sized, so let the browser use the display cut at
      large sizes so the thin strokes stay crisp. */
   h1, h2, h3 {
     font-optical-sizing: auto;
@@ -148,7 +143,9 @@
 --------------------------------------------------------------------------- */
 
 @layer components {
-  /* Mono eyebrow / meta label. */
+  /* Mono eyebrow / meta label. The page defines its own scoped .label, which
+     wins there; this one exists for the skip link in Base.astro, which sits
+     outside the page wrapper. */
   .label {
     font-family: var(--font-mono);
     font-size: var(--text-label);
@@ -156,42 +153,5 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-muted);
-  }
-
-  /* Body prose inside a measure-constrained column. */
-  .prose-euthetos > p {
-    font-size: var(--text-lead);
-    line-height: 1.62;
-    color: var(--color-body);
-  }
-  .prose-euthetos > p + p { margin-top: 1.25rem; }
-
-  .prose-euthetos a {
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-decoration-color: var(--color-gold);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition: color 160ms ease, text-decoration-color 160ms ease;
-  }
-  .prose-euthetos a:hover {
-    color: var(--color-gold-text);
-    text-decoration-color: var(--color-gold-text);
-  }
-
-  /* Text link that grows its underline on hover. */
-  .link-underline {
-    position: relative;
-    text-decoration: none;
-    background-image: linear-gradient(var(--color-gold), var(--color-gold));
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 0% 1px;
-    transition: background-size 260ms cubic-bezier(0.2, 0.6, 0.2, 1), color 160ms ease;
-  }
-  .link-underline:hover,
-  .link-underline:focus-visible {
-    background-size: 100% 1px;
-    color: var(--color-gold-text);
   }
 }

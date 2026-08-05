@@ -7,9 +7,20 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+
+// Both faces the page actually sets. Preloading anything else is a wasted
+// request; preloading less costs a swap flash on the headline.
+const preloadFonts = [
+  '/fonts/newsreader-latin-var.woff2',
+  '/fonts/ibm-plex-mono-latin-500.woff2',
+];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
-// Structured data. Describes the practice and the person running it — search
+// Share card. Generated from the site's own fonts and palette; the wording is
+// the h1 and two credentials verbatim, so it makes no claim the page doesn't.
+const ogImage = new URL('/og.png', Astro.site).href;
+
+// Structured data. Describes the practice and the person running it, because search
 // engines otherwise have no way to connect "Euthetos" to a named consultant.
 const schema = {
   '@context': 'https://schema.org',
@@ -24,6 +35,7 @@ const schema = {
     'Safety-critical systems',
     'ISO 26262 functional safety',
     'Automotive software',
+    'AI tooling and agent workflows',
     'Test automation',
     'Technical due diligence',
   ],
@@ -56,23 +68,28 @@ const schema = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#f3efe7" />
 
-    <!-- The two families in the first viewport. Preloading them avoids the
-         swap flash on the hero heading and body copy. -->
-    <link
-      rel="preload"
-      href="/fonts/newsreader-latin-var.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The faces in the first viewport. Preloading them avoids the swap flash
+         on the heading and body copy. -->
+    {
+      preloadFonts.map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+      ))
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Euthetos" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Euthetos: software and AI consulting for solutions that are fit for purpose"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
 

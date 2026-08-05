@@ -1,25 +1,605 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Services from '../components/Services.astro';
-import Principal from '../components/Principal.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import portrait from '../assets/taylor-fouts.png';
+
+// ---------------------------------------------------------------------------
+// The site. Single page, "specification document" direction.
+//
+// Premise: the artifact this audience already trusts is a datasheet, not a
+// brochure. So the page IS one. The field NAMES are labels, not assertions.
+//
+// Two families. IBM Plex Mono carries structure and data: labels, field names,
+// values, section headings, nav. Newsreader carries the human voice: the
+// headline and all reading prose. Mono holds values, not just eyebrows, which
+// is the whole point of the direction. Inter is deliberately absent; it and
+// Plex Mono come from unrelated superfamilies and read as a mismatch set
+// against each other.
+//
+// The nav array near the bottom of this block must stay in sync with the
+// section labels in the template. See the note there.
+// ---------------------------------------------------------------------------
+
+const spec = [
+  { field: 'Experience', value: 'Fifteen years, production automotive' },
+  { field: 'Certification', value: 'TÜV SÜD certified ISO 26262' },
+  { field: 'Languages', value: 'C++ · Qt / QML · Python · Rust' },
+  { field: 'Platforms', value: 'QNX · Linux / Yocto · Android Automotive OS' },
+  { field: 'Tooling', value: 'Claude Code · Codex · agent workflows' },
+];
+
+// Layer bands. Drawn from one sentence in the Architecture copy: "HMI,
+// infotainment, and application-layer design in C++, Qt and QML, Python, and
+// Rust across QNX, Linux and Yocto, and Android Automotive OS."
+const layers = [
+  { tier: 'Application', items: 'HMI · Infotainment · Application layer' },
+  { tier: 'Language', items: 'C++ · Qt / QML · Python · Rust' },
+  { tier: 'Operating system', items: 'QNX · Linux / Yocto · Android Automotive OS' },
+];
+
+const services = [
+  {
+    category: 'Architecture',
+    title: 'Embedded Architecture',
+    rows: [
+      ['Scope', 'System and software architecture for embedded, real-time products. HMI, infotainment, and application-layer design.'],
+      ['Stack', 'C++ · Qt / QML · Python · Rust, across QNX, Linux / Yocto, and Android Automotive OS'],
+      ['Work', 'Architecture reviews · design decisions · cross-layer defect analysis'],
+      ['Basis', 'Antares, an open-source reference implementation used by cloud, semiconductor, and tooling companies'],
+    ],
+  },
+  {
+    category: 'Platforms',
+    title: 'Developer Platforms & Test Automation',
+    rows: [
+      ['Scope', 'Build, test, and release infrastructure that engineers actually use.'],
+      ['Stack', 'AWS EC2 · Squish · Cloud-native Software-in-the-loop testing'],
+      ['Work', 'Automated UI and system testing · software-in-the-loop in cloud CI · toolchain evaluation and migration · rollout across distributed teams'],
+    ],
+  },
+  // Its own area rather than a row inside Platforms. Note this is the one
+  // service block with no Basis row; the others each cite something checkable.
+  {
+    category: 'AI',
+    title: 'AI Tooling & Agent Workflows',
+    rows: [
+      ['Scope', 'Coding agents and AI-assisted review and test loops, inside engineering workflows that already exist.'],
+      ['Tooling', 'Claude Code · Codex · Cursor · Ollama'],
+      ['Work', 'Workflow design · integration into existing design and test pipelines · rollout across engineering teams'],
+      ['Approach', 'Assist in augmenting workflows with AI to make folks more productive, not replace them'],
+    ],
+  },
+  {
+    category: 'Advisory',
+    title: 'Technical Due Diligence & Engineering Advisory',
+    rows: [
+      ['Scope', 'Independent assessment of system quality, architectural risk, and engineering capability.'],
+      ['For', 'Leadership teams facing build, buy, or rearchitect decisions, engineers building a platform'],
+      ['Basis', 'Fifteen years embedded development · Certified ISO 26262 functional safety engineer'],
+    ],
+  },
+];
+
+const record = [
+  { field: 'Certification', value: 'TÜV SÜD certified ISO 26262 Functional Safety Engineer' },
+  { field: 'Education', value: 'B.S. Computer Science, Lawrence Technological University' },
+  { field: 'Open source', value: 'Antares, an open-source reference implementation used by cloud, semiconductor, and tooling companies', href: 'https://github.com/tbfouts/antares' },
+  { field: 'Writes', value: 'C++ · Python · QML' },
+  { field: 'Publishes', value: 'github.com/tbfouts', href: 'https://github.com/tbfouts' },
+];
+
+// Every entry here is the exact label of the section it points at, and every
+// labelled section has an entry. If you rename a section label, rename it here.
+const nav = [
+  { href: '#stack', label: 'Stack' },
+  { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
+  { href: '#principal', label: 'Principal' },
+  { href: '#contact', label: 'Contact' },
+];
 ---
 
 <Base
-  title="Euthetos — Embedded software engineering for safety-critical systems"
-  description="Independent engineering practice: embedded and safety-critical software architecture, developer platforms and test automation, and technical due diligence. Fifteen years in production automotive."
+  title="Software and AI consulting, fit for purpose | Euthetos"
+  description="Independent engineering practice: embedded and safety-critical software architecture, agentic workflows, developer platforms and test automation, and technical due diligence. Fifteen years in production automotive."
 >
-  <Header />
-  <main id="main">
-    <Hero />
-    <About />
-    <Services />
-    <Principal />
-    <Contact />
-  </main>
-  <Footer />
+  <div class="doc">
+    <header class="bar">
+      <div class="bar-in">
+        <a href="/" rel="home" class="wordmark">Euthetos</a>
+        <nav aria-label="Sections">
+          <ul>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      {/* ---- Specification head. Tagline states it, table proves it, both
+             inside the first screen. ---- */}
+      <section class="head">
+        <div class="wrap">
+          <p class="eyebrow">Independent engineering practice</p>
+          <h1>Software and AI consulting for solutions that are fit for purpose</h1>
+          <p class="lead">
+            Architecture, agentic workflows, developer platforms, and technical due diligence for programs where
+            decisions outlive the teams that make them.
+          </p>
+
+          <table class="spec">
+            <caption class="sr-only">Practice credentials</caption>
+            <tbody>
+              {spec.map((r) => (
+                <tr>
+                  <th scope="row">{r.field}</th>
+                  <td>{r.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <p class="actions">
+            <a href="#services" class="cta">Read the specification</a>
+            <a href="mailto:taylor@euthetos.com" class="alt">taylor@euthetos.com</a>
+          </p>
+        </div>
+      </section>
+
+      {/* ---- Layer diagram. The one illustrative moment, and it's factual:
+             every item is named in the Architecture copy. ---- */}
+      <section id="stack" class="band">
+        <div class="wrap">
+          <p class="label">Stack</p>
+          <h2>Where the work sits</h2>
+          <div class="stack">
+            <div class="stack-mark" aria-hidden="true"></div>
+            <div class="stack-bands">
+              {layers.map((l) => (
+                <div class="layer">
+                  <span class="layer-tier">{l.tier}</span>
+                  <span class="layer-items">{l.items}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <p class="stack-note">
+            Architecture reviews, design decisions, and cross-layer defect analysis span all
+            three, which is where long-lived defects actually live.
+          </p>
+        </div>
+      </section>
+
+      {/* ---- Definition. A practice named after a standard gets a dictionary
+             entry, not a heading. ---- */}
+      <section id="about" class="band alt-band">
+        <div class="wrap">
+          <p class="label">About</p>
+          <dl class="define">
+            <dt>euthetos</dt>
+            <dd class="pos">Greek</dd>
+            <dd class="gloss">&ldquo;well suited,&rdquo; &ldquo;fit for purpose&rdquo;</dd>
+          </dl>
+          <div class="prose">
+            <p>
+              Euthetos is an independent engineering practice working on embedded and
+              safety-critical software, with fifteen years of that work in production automotive
+              vehicles. The name is the standard every engagement is held to: the right solution
+              for the actual problem.
+            </p>
+            <p>
+              Long-lived embedded programs punish shortcuts. Architecture decisions outlive the
+              teams that make them, toolchains carry technical debt across model years, and a
+              defect found in the field costs orders of magnitude more than one found in CI. The
+              work here is about clarity and correctness in that environment, whether the question
+              is a system design, a test strategy, or where new tooling genuinely earns its place
+              in the workflow.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---- Services as spec blocks. Parallel offerings, so parallel
+             structure, but the facets differ where the truth differs. ---- */}
+      <section id="services" class="band">
+        <div class="wrap">
+          <p class="label">Services</p>
+          <h2>Four areas of work</h2>
+
+          {services.map((s) => (
+            <article class="svc">
+              <div class="svc-head">
+                <span class="svc-cat">{s.category}</span>
+                <h3>{s.title}</h3>
+              </div>
+              <table class="spec spec-tight">
+                <tbody>
+                  {s.rows.map(([f, v]) => (
+                    <tr>
+                      <th scope="row">{f}</th>
+                      <td>{v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ---- Principal as a record. Antares surfaces as its own field instead
+             of a parenthetical buried in paragraph two. ---- */}
+      <section id="principal" class="band alt-band">
+        <div class="wrap">
+          {/* Photo sits in the record header. A personnel record carries a
+              portrait, so this reads as document convention, not decoration. */}
+          <div class="who">
+            <Image
+              src={portrait}
+              alt="Taylor Fouts"
+              width={144}
+              height={144}
+              densities={[1, 2]}
+              class="portrait"
+            />
+            <div class="who-id">
+              <p class="label">Principal</p>
+              <h2>Taylor Fouts</h2>
+            </div>
+          </div>
+          <div class="prose">
+            <p>
+              A software engineer and solutions architect with fifteen years experience in
+              enterprise software and AI. Taylor has spent much of his career advising enterprise
+              automotive engineering organizations: architecture reviews, technical workshops, and
+              rollout strategy for distributed teams, plus originating a cloud-based
+              software-in-the-loop testing capability from concept through working prototype. More
+              recently he has led AI-assisted development adoption for engineering organizations,
+              building integrations that put agents inside real design and automated test
+              workflows.
+            </p>
+          </div>
+          <table class="spec">
+            <caption class="sr-only">Principal record</caption>
+            <tbody>
+              {record.map((r) => (
+                <tr>
+                  <th scope="row">{r.field}</th>
+                  <td>
+                    {r.href ? <a href={r.href}>{r.value}</a> : r.value}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* ---- The one bold place. Inverted navy is also the only ground where
+             the brand gold clears AA as text (4.66:1). ---- */}
+      <section id="contact" class="closer">
+        <div class="wrap">
+          <p class="label">Contact</p>
+          <h2>Start a conversation.</h2>
+          <p class="closer-lead">
+            Euthetos takes on a small number of engagements at a time. Describe the problem and
+            the timeline, and you will get a straight answer about whether it is a fit.
+          </p>
+          <a href="mailto:taylor@euthetos.com" class="mail">taylor@euthetos.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <span>&copy; Euthetos. All rights reserved.</span>
+        <a href="https://github.com/tbfouts">github.com/tbfouts</a>
+      </div>
+    </footer>
+  </div>
 </Base>
+
+<style>
+  /* ------------------------------------------------------------------
+     Route B tokens. Brand palette is inherited unchanged; what's added
+     is a field ground for tabular banding and a slate for text on the
+     inverted panel. Both were contrast-checked against their grounds.
+  ------------------------------------------------------------------ */
+  .doc {
+    /* Prose is the default voice here and mono is applied deliberately, so the
+       reading face is the inherited one. Also keeps Inter off this route
+       entirely, including in visually-hidden text. */
+    font-family: var(--font-display);
+    /* Newsreader ships optical sizes; let the browser pick per size. */
+    font-optical-sizing: auto;
+    --field: #eae4d8;      /* ink 11.97:1, muted 4.80:1 */
+    --grid: color-mix(in srgb, #16273a 15%, transparent);
+    --grid-soft: color-mix(in srgb, #16273a 9%, transparent);
+    --slate: #9aabbd;      /* 6.45:1 on ink */
+    --measure: 78rem;
+  }
+
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--measure);
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+
+  /* ---------------- document bar ---------------- */
+  .bar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--color-paper) 95%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--grid);
+  }
+  .bar-in {
+    margin-inline: auto; width: 100%; max-width: var(--measure);
+    padding: 0.75rem var(--spacing-gutter);
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  }
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 1.375rem; letter-spacing: -0.02em; color: var(--color-ink);
+    font-optical-sizing: auto;
+  }
+  .bar nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  .bar nav a {
+    position: relative;
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted);
+    transition: color 160ms ease;
+  }
+  /* 44px touch region without growing the bar. Vertical only; horizontal
+     expansion on the last item pushes past the gutter and adds page scroll. */
+  .bar nav a::after { content: ''; position: absolute; inset: -15px 0; }
+  .bar nav a:hover { color: var(--color-gold-text); }
+
+  /* Five items plus the wordmark do not fit in 390px. Stack sits directly below
+     the hero and Principal directly above Contact, so those two lose their
+     shortcuts first; what remains matches the other route's mobile nav. */
+  @media (max-width: 30rem) {
+    .bar nav ul { gap: 0.75rem; }
+    .bar nav a { letter-spacing: 0.08em; }
+    .bar nav li:nth-child(1),
+    .bar nav li:nth-child(4) { display: none; }
+    .wordmark { font-size: 1.25rem; }
+  }
+
+  /* ---------------- specification head ---------------- */
+  /* Tuned so the credentials table still clears the fold at 1024x768 and 390,
+     which the longer headline and the fifth spec row had pushed it past. */
+  .head { padding-block: clamp(2.25rem, 1.5rem + 2.5vw, 4rem) clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+
+  .eyebrow, .label {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted);
+    margin: 0;
+  }
+
+  /* The headline is the serif, matching the other route. Mono still owns every
+     label, field name and value below it, so the machine/human split holds;
+     the headline just sits on the human side of it. */
+  .head h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: var(--text-hero);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    max-width: 26ch;
+    margin: 1.5rem 0 0;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin: 1.5rem 0 0;
+    max-width: 54ch;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-lead);
+    line-height: 1.54;
+    color: var(--color-body);
+  }
+
+  .actions {
+    margin: 2rem 0 0;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem;
+  }
+  .cta {
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink);
+    border: 1px solid var(--color-ink); padding: 0.75rem 1.25rem;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+  .cta:hover { background: var(--color-ink); color: var(--color-paper); }
+  .alt {
+    position: relative;
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted);
+  }
+  .alt::after { content: ''; position: absolute; inset: -15px 0; }
+  .alt:hover { color: var(--color-gold-text); }
+
+  /* ---------------- the spec table ---------------- */
+  .spec {
+    width: 100%; margin: 2rem 0 0;
+    border-collapse: collapse;
+    border-top: 1px solid var(--grid);
+    border-bottom: 1px solid var(--grid);
+    font-variant-numeric: tabular-nums;
+  }
+  .spec tr + tr { border-top: 1px solid var(--grid-soft); }
+  .spec tr:nth-child(even) { background: var(--field); }
+
+  .spec th {
+    text-align: left; vertical-align: top;
+    width: 12rem; padding: 0.875rem 1.25rem 0.875rem 0;
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted);
+    white-space: nowrap;
+  }
+  .spec td {
+    vertical-align: top; padding: 0.8125rem 0;
+    font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 500;
+    line-height: 1.6; color: var(--color-ink);
+  }
+  .spec td a { color: var(--color-primary); text-decoration: underline;
+               text-decoration-color: var(--color-gold); text-underline-offset: 0.2em; }
+  .spec td a:hover { color: var(--color-gold-text); text-decoration-color: currentColor; }
+
+  /* Service tables carry sentences, so those cells get the reading face. */
+  .spec-tight td { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 400;
+                   line-height: 1.5; color: var(--color-body); }
+
+  @media (max-width: 46rem) {
+    .spec th, .spec td { display: block; width: auto; white-space: normal; }
+    .spec th { padding: 0.875rem 0 0.25rem; }
+    .spec td { padding: 0 0 0.875rem; }
+  }
+
+  /* ---------------- bands ---------------- */
+  .band { padding-block: clamp(3rem, 2rem + 3.5vw, 5.5rem); border-top: 1px solid var(--grid); }
+  .alt-band { background: var(--color-paper-deep); }
+
+  .band h2 {
+    font-family: var(--font-mono); font-weight: 500;
+    font-size: clamp(1.125rem, 0.95rem + 0.8vw, 1.5rem);
+    letter-spacing: -0.02em; color: var(--color-ink);
+    margin: 0.75rem 0 0;
+  }
+
+  .prose { margin-top: 1.75rem; max-width: 64ch; }
+  .prose p {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: var(--text-lead); line-height: 1.54; color: var(--color-body); margin: 0;
+  }
+  .prose p + p { margin-top: 1.125rem; }
+
+  /* ---------------- layer stack ---------------- */
+  .stack { display: flex; gap: 0.875rem; margin-top: 1.75rem; }
+  /* Gold as a structural mark, not text; it spans all three bands because
+     the work does. */
+  .stack-mark { width: 2px; background: var(--color-gold); flex: none; }
+  .stack-bands { flex: 1; border: 1px solid var(--grid); }
+  .layer {
+    display: grid; grid-template-columns: 12rem 1fr; gap: 1.25rem;
+    padding: 1.125rem 1.25rem;
+    background: var(--field);
+  }
+  .layer + .layer { border-top: 1px solid var(--grid); }
+  .layer-tier {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted);
+  }
+  .layer-items {
+    font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 500;
+    color: var(--color-ink); line-height: 1.55;
+  }
+  .stack-note { margin: 1.25rem 0 0; max-width: 60ch;
+                font-family: var(--font-display); font-weight: 400;
+                font-size: 1.0625rem; line-height: 1.54; color: var(--color-body); }
+
+  @media (max-width: 40rem) {
+    .layer { grid-template-columns: 1fr; gap: 0.375rem; }
+  }
+
+  /* ---------------- definition ---------------- */
+  .define {
+    margin: 1.5rem 0 0; padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--grid);
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem;
+  }
+  .define dt {
+    font-family: var(--font-display); font-optical-sizing: auto;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem); font-weight: 300;
+    letter-spacing: -0.02em; color: var(--color-ink); line-height: 1;
+  }
+  .define dd { margin: 0; }
+  .define .pos {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted);
+  }
+  .define .gloss {
+    font-family: var(--font-display); font-optical-sizing: auto;
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); font-weight: 300;
+    color: var(--color-body); width: 100%;
+  }
+
+  /* ---------------- principal record ---------------- */
+  .who { display: flex; align-items: center; gap: clamp(1.125rem, 0.75rem + 1.5vw, 2rem); }
+  .portrait {
+    flex: none;
+    width: clamp(5.5rem, 4.25rem + 4vw, 9rem);
+    height: clamp(5.5rem, 4.25rem + 4vw, 9rem);
+    border-radius: 50%;
+    object-fit: cover;
+    /* Hairline ring ties the one curved shape back to the grid. */
+    border: 1px solid var(--grid);
+  }
+  .who-id .label { margin: 0; }
+  .who-id h2 { margin: 0.5rem 0 0; }
+
+  /* ---------------- services ---------------- */
+  .svc { margin-top: 3rem; }
+  .svc-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; }
+  .svc-cat {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-gold-text);
+  }
+  .svc h3 {
+    font-family: var(--font-mono); font-weight: 500;
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+    letter-spacing: -0.02em; color: var(--color-ink); margin: 0;
+  }
+  .svc .spec { margin-top: 1.25rem; }
+
+  /* ---------------- inverted contact ---------------- */
+  .closer {
+    background: var(--color-ink);
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+  .closer .label { color: var(--slate); }
+  .closer h2 {
+    font-family: var(--font-display); font-optical-sizing: auto;
+    font-size: clamp(1.875rem, 1.4rem + 2.1vw, 3.25rem); font-weight: 300;
+    letter-spacing: -0.015em; color: var(--color-paper);
+    margin: 0.875rem 0 0;
+  }
+  .closer-lead {
+    margin: 1.5rem 0 0; max-width: 54ch;
+    font-family: var(--font-display); font-weight: 400;
+    font-size: var(--text-lead); line-height: 1.54; color: var(--slate);
+  }
+  /* First legitimate text use of the brand gold anywhere on the site:
+     #a78b52 on #16273a is 4.66:1. */
+  .mail {
+    display: inline-block; margin-top: 2.25rem;
+    font-family: var(--font-mono); font-weight: 500;
+    font-size: clamp(1rem, 0.85rem + 0.8vw, 1.5rem);
+    letter-spacing: -0.01em; color: var(--color-gold);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
+    padding-bottom: 0.25rem;
+    transition: border-color 180ms ease;
+  }
+  .mail:hover { border-bottom-color: var(--color-gold); }
+  .closer :focus-visible { outline-color: var(--color-gold); }
+
+  /* ---------------- footer ---------------- */
+  .foot { border-top: 1px solid var(--grid); padding-block: 1.75rem; }
+  .foot-in {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between;
+  }
+  .foot span, .foot a {
+    font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+    color: var(--color-muted);
+  }
+  .foot a:hover { color: var(--color-gold-text); }
+</style>
